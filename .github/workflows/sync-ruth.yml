@@ -34,6 +34,11 @@ jobs:
           node-version: 24
 
       - name: Mirror apps/eve from ruth
+        # Follow the frozen Vercel fleet branch, not main: main is about to
+        # drop the Next.js app from apps/eve (pluto PE-32), while vercel-fleet
+        # keeps the template that still deploys on Vercel.
+        env:
+          RUTH_REF: vercel-fleet
         run: bash apps/builder/scripts/sync-template.sh
 
       - name: Check for changes
